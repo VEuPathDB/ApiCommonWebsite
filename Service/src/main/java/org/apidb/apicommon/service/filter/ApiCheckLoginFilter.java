@@ -7,9 +7,10 @@ import java.util.stream.Collectors;
 import javax.annotation.Priority;
 
 import org.gusdb.fgputil.ListBuilder;
+import org.gusdb.wdk.model.WdkModel;
 import org.gusdb.wdk.service.filter.CheckLoginFilter;
 
-@Priority(30)
+@Priority(250)
 public class ApiCheckLoginFilter extends CheckLoginFilter {
 
   private static final List<String> OPEN_FULL_PATHS = new ListBuilder<String>()
@@ -55,8 +56,8 @@ public class ApiCheckLoginFilter extends CheckLoginFilter {
       "\n\nFor instructions on how to include the API key in your request, see: %s/static-content/content/VEuPathDB/webServices.html";
 
   @Override
-  protected String getAdditionalUnauthorizedMessage() {
-    Map<String,String> props = _wdkModel.getProperties();
+  protected String getAdditionalUnauthorizedMessage(WdkModel wdkModel) {
+    Map<String,String> props = wdkModel.getProperties();
     String clientBaseUrl = props.get("LOCALHOST") + props.get("WEBAPP_BASE_URL");
     return ADDITIONAL_MESSAGE_TEMPLATE.formatted(clientBaseUrl, clientBaseUrl);
   }
