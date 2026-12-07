@@ -164,9 +164,24 @@ sub mapSampleLabels {
 sub getAllProfileSetNames {
   my ($self) = @_;
 
+  my $restrictProfileSetsBySourceId = $self->restrictProfileSetsBySourceId();
+  my $rv = $self->fetchProfileSetNames($restrictProfileSetsBySourceId);
+
+  # The ID is in none of this dataset's profile sets (e.g. a graph column for another
+  # organism's dataset). Use all of them, as unrestricted templates such as RNASeq do,
+  # so the plot parts are built and the plot draws its usual "None".
+  if ($restrictProfileSetsBySourceId && !@$rv) {
+    $rv = $self->fetchProfileSetNames(0);
+  }
+
+  return $rv;
+}
+
+sub fetchProfileSetNames {
+  my ($self, $restrictProfileSetsBySourceId) = @_;
+
   my $datasetId = $self->getDatasetId();
   my $id = $self->getId();
-  my $restrictProfileSetsBySourceId = $self->restrictProfileSetsBySourceId();
 
   my @rv = ();
 
