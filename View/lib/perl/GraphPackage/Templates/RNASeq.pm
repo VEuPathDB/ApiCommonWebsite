@@ -1788,7 +1788,23 @@ sub getPlotWidth { return 700; }
 
 # fungi - cneoKN99_H99_caps_Doerring_2011_rnaSeq_RSRC
 package ApiCommonWebsite::View::GraphPackage::Templates::RNASeq::DS_53d4ab3c1e;
-sub getPlotWidth { return 1500; }
+sub getPlotWidth { return 2500; }
+
+# 125 samples: drop the "delta_" prefix and set labels vertical so they don't overlap
+sub finalProfileAdjustments {
+  my ($self, $profile) = @_;
+  $self->SUPER::finalProfileAdjustments($profile);
+
+  my $rAdjustString = << 'RADJUST';
+lv <- levels(as.factor(profile.df.full$NAME))
+if (is.factor(profile.df.full$NAME)) { lv <- levels(profile.df.full$NAME) }
+profile.df.full$NAME <- factor(sub("^delta_", "", as.character(profile.df.full$NAME)), levels=unique(sub("^delta_", "", lv)))
+RADJUST
+  $profile->addAdjustProfile($rAdjustString);
+
+  my $rPostscript = $profile->getRPostscript() || '';
+  $profile->setRPostscript($rPostscript . "\ngp = gp + theme(axis.text.x = element_text(angle=90, vjust=0.5, hjust=1, size=10))\n");
+}
 
     
 #--------------------------------------------------------------------------------
