@@ -96,6 +96,18 @@ sub finalProfileAdjustments {
 1;
 
 
+# for PiroplasmaDB: T. orientalis Jenkins 2022 proteome (values mostly < 1)
+package ApiCommonWebsite::View::GraphPackage::Templates::Proteomics::NonRatio::DS_beb60e4c0a;
+
+sub finalProfileAdjustments {
+  my ($self, $profile) = @_;
+  $profile->setDefaultYMax(1);
+  return $self;
+}
+
+1;
+
+
 # for PlasmoDB Apicoplast_ER Quant Proteomes
 package ApiCommonWebsite::View::GraphPackage::Templates::Proteomics::NonRatio::DS_32db942cc7;
 

@@ -1466,13 +1466,15 @@ sub init {
 
   my $colors = ['blue', 'gray'];
 
+  # sense is firststrand for sporulation and secondstrand for enteroepithelial
+  # (switchStrandsProfiles false / true)
   #tpm sense combined
-  my @profileArray = (['Transcriptomes of enteroepithelial stages [htseq-union - firststrand - nonunique.tpm - nonunique]', 'values'],
-                      ['Transcriptomes of enteroepithelial stages [htseq-union - firststrand - nonunique.tpm - nonunique]', 'standard_error'],
+  my @profileArray = (['Transcriptomes of enteroepithelial stages [htseq-union - secondstrand - nonunique.tpm - nonunique]', 'values'],
+                      ['Transcriptomes of enteroepithelial stages [htseq-union - secondstrand - nonunique.tpm - nonunique]', 'standard_error'],
                       ['Unsporulated and sporulated T. gondii [htseq-union - firststrand - nonunique.tpm - nonunique]', 'values'],
                       ['Unsporulated and sporulated T. gondii [htseq-union - firststrand - nonunique.tpm - nonunique]', 'standard_error'],
-                      ['Transcriptomes of enteroepithelial stages [htseq-union - firststrand - tpm - unique]', 'values'],
-                      ['Transcriptomes of enteroepithelial stages [htseq-union - firststrand - tpm - unique]', 'standard_error'],
+                      ['Transcriptomes of enteroepithelial stages [htseq-union - secondstrand - tpm - unique]', 'values'],
+                      ['Transcriptomes of enteroepithelial stages [htseq-union - secondstrand - tpm - unique]', 'standard_error'],
                       ['Unsporulated and sporulated T. gondii [htseq-union - firststrand - tpm - unique]', 'values'],
                       ['Unsporulated and sporulated T. gondii [htseq-union - firststrand - tpm - unique]', 'standard_error'],
                      );
@@ -1509,12 +1511,12 @@ RADJUST
   $bar->setPlotTitle("tpm_sense - $id");
 
   # tpm antisense combined
-  my @profileArrayAntisense = (['Transcriptomes of enteroepithelial stages [htseq-union - secondstrand - nonunique.tpm - nonunique]', 'values'],
-                      ['Transcriptomes of enteroepithelial stages [htseq-union - secondstrand - nonunique.tpm - nonunique]', 'standard_error'],
+  my @profileArrayAntisense = (['Transcriptomes of enteroepithelial stages [htseq-union - firststrand - nonunique.tpm - nonunique]', 'values'],
+                      ['Transcriptomes of enteroepithelial stages [htseq-union - firststrand - nonunique.tpm - nonunique]', 'standard_error'],
                       ['Unsporulated and sporulated T. gondii [htseq-union - secondstrand - nonunique.tpm - nonunique]', 'values'],
                       ['Unsporulated and sporulated T. gondii [htseq-union - secondstrand - nonunique.tpm - nonunique]', 'standard_error'],
-                      ['Transcriptomes of enteroepithelial stages [htseq-union - secondstrand - tpm - unique]', 'values'],
-                      ['Transcriptomes of enteroepithelial stages [htseq-union - secondstrand - tpm - unique]', 'standard_error'],
+                      ['Transcriptomes of enteroepithelial stages [htseq-union - firststrand - tpm - unique]', 'values'],
+                      ['Transcriptomes of enteroepithelial stages [htseq-union - firststrand - tpm - unique]', 'standard_error'],
                       ['Unsporulated and sporulated T. gondii [htseq-union - secondstrand - tpm - unique]', 'values'],
                       ['Unsporulated and sporulated T. gondii [htseq-union - secondstrand - tpm - unique]', 'standard_error'],
                      );
@@ -1534,9 +1536,9 @@ RADJUST
   $barAntisense->setPlotTitle("tpm_antisense - $id");
 
  #tpm both strands
-  my @profileArrayBothStrands = (['Transcriptomes of enteroepithelial stages [htseq-union - firststrand - tpm - unique]', 'values', 'Transcriptomes of enteroepithelial stages [htseq-union - firststrand - tpm - unique]', 'standard_error'],
+  my @profileArrayBothStrands = (['Transcriptomes of enteroepithelial stages [htseq-union - secondstrand - tpm - unique]', 'values', 'Transcriptomes of enteroepithelial stages [htseq-union - secondstrand - tpm - unique]', 'standard_error'],
                          ['Unsporulated and sporulated T. gondii [htseq-union - firststrand - tpm - unique]', 'values', 'Unsporulated and sporulated T. gondii [htseq-union - firststrand - tpm - unique]', 'standard_error'],
-                         ['Transcriptomes of enteroepithelial stages [htseq-union - secondstrand - tpm - unique]', 'values', 'Transcriptomes of enteroepithelial stages [htseq-union - secondstrand - tpm - unique]', 'standard_error'],
+                         ['Transcriptomes of enteroepithelial stages [htseq-union - firststrand - tpm - unique]', 'values', 'Transcriptomes of enteroepithelial stages [htseq-union - firststrand - tpm - unique]', 'standard_error'],
                          ['Unsporulated and sporulated T. gondii [htseq-union - secondstrand - tpm - unique]', 'values', 'Unsporulated and sporulated T. gondii [htseq-union - secondstrand - tpm - unique]', 'standard_error'],
                         );
 
@@ -1560,7 +1562,7 @@ RADJUST
 
 
   # percentile sense combined
-  my @profileArrayPercentile = (['Transcriptomes of enteroepithelial stages [htseq-union - firststrand - tpm - unique]', 'channel1_percentiles'],
+  my @profileArrayPercentile = (['Transcriptomes of enteroepithelial stages [htseq-union - secondstrand - tpm - unique]', 'channel1_percentiles'],
                       ['Unsporulated and sporulated T. gondii [htseq-union - firststrand - tpm - unique]', 'channel1_percentiles'],
                      );
 
@@ -1577,7 +1579,7 @@ RADJUST
   $barPercentile->setDefaultYMax(100);
 
   # percentile antisense combined
-  my @profileArrayPercentileAntisense = (['Transcriptomes of enteroepithelial stages [htseq-union - secondstrand - tpm - unique]', 'channel1_percentiles'],
+  my @profileArrayPercentileAntisense = (['Transcriptomes of enteroepithelial stages [htseq-union - firststrand - tpm - unique]', 'channel1_percentiles'],
                       ['Unsporulated and sporulated T. gondii [htseq-union - secondstrand - tpm - unique]', 'channel1_percentiles'],
                      );
 
@@ -1788,7 +1790,23 @@ sub getPlotWidth { return 700; }
 
 # fungi - cneoKN99_H99_caps_Doerring_2011_rnaSeq_RSRC
 package ApiCommonWebsite::View::GraphPackage::Templates::RNASeq::DS_53d4ab3c1e;
-sub getPlotWidth { return 1500; }
+sub getPlotWidth { return 2500; }
+
+# 125 samples: drop the "delta_" prefix and set labels vertical so they don't overlap
+sub finalProfileAdjustments {
+  my ($self, $profile) = @_;
+  $self->SUPER::finalProfileAdjustments($profile);
+
+  my $rAdjustString = << 'RADJUST';
+lv <- levels(as.factor(profile.df.full$NAME))
+if (is.factor(profile.df.full$NAME)) { lv <- levels(profile.df.full$NAME) }
+profile.df.full$NAME <- factor(sub("^delta_", "", as.character(profile.df.full$NAME)), levels=unique(sub("^delta_", "", lv)))
+RADJUST
+  $profile->addAdjustProfile($rAdjustString);
+
+  my $rPostscript = $profile->getRPostscript() || '';
+  $profile->setRPostscript($rPostscript . "\ngp = gp + theme(axis.text.x = element_text(angle=90, vjust=0.5, hjust=1, size=10))\n");
+}
 
     
 #--------------------------------------------------------------------------------
