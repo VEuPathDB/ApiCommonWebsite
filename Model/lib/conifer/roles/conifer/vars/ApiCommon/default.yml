@@ -56,8 +56,8 @@ modelprop:
   DOLLAR_COST_PER_1M_AI_OUTPUT_TOKENS: 15
 
 user_datasets_uploadTypes_env_map:
-  w: "genelist,bigwigfiles,rnaseq,phenotype,wrangler"
-  default: "isasimple,genelist,bigwigfiles,rnaseq,phenotype,wrangler"
+  w: "genelist,bigwigfiles,rnaseq,rnaseqrc,phenotype,isasimple"
+  default: "genelist,bigwigfiles,rnaseq,rnaseqrc,phenotype,isasimple,stf"
 
 user_datasets_workspace:
   enabled: "true"
