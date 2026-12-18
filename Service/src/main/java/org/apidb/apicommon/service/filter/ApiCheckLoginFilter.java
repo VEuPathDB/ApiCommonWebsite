@@ -19,6 +19,7 @@ public class ApiCheckLoginFilter extends CheckLoginFilter {
       "login",
       "ontologies/Categories",
       "site-messages",
+      "rate-limit-requirements",
       "user-profile-vocabularies",
       "subscription-groups",
       "oauth/state-token",

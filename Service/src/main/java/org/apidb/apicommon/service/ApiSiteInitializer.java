@@ -32,6 +32,7 @@ public class ApiSiteInitializer {
   }
 
   public static void shutDown(ApplicationContext context) {
+    EuPathSiteSetup.destroy();
     CommentFactoryManager.terminateCommentFactory(context);
     WdkInitializer.terminateWdk(context);
   }
