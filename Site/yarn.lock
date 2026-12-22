@@ -2,7 +2,7 @@
 # yarn lockfile v1
 
 
-"@veupathdb/genomics-site@1.5.47":
-  version "1.5.47"
-  resolved "https://registry.yarnpkg.com/@veupathdb/genomics-site/-/genomics-site-1.5.47.tgz#d1be93b6b0d0dbd9c36abd176a6e9df4da2d08ae"
-  integrity sha512-8poHmmjx8mpBxy2EfF5/9AOKj4swWtz66K33EUavo9WB0BL27DNwnTdtkOqqKHcW7WJ9X8yQTkmw8aNMczt5fQ==
+"@veupathdb/genomics-site@1.5.48":
+  version "1.5.48"
+  resolved "https://registry.yarnpkg.com/@veupathdb/genomics-site/-/genomics-site-1.5.48.tgz#fa478239b7b372717e9193e2bd18dcfeaf833c21"
+  integrity sha512-2S6/mKhlUwG0AiVd535jgl5o69tsGul5TIR3ooy3ceFbBVuUMtwEH3nr2tMnzS+kKJtRnOEDHMFdMoL7O8Bhhg==
