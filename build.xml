@@ -105,8 +105,8 @@
 
   <target name="ApiCommonWebsite-JBrowse2-WebInstallation">
     <!-- A bump changes both: release tag and tarball sha256. -->
-    <property name="jbrowse2.version" value="0.3.2" />
-    <property name="jbrowse2.sha256" value="dedf8fd39521b47ea05e0c0af6be7108b9de4934e8c4b1e3505841cb6acd46dd" />
+    <property name="jbrowse2.version" value="0.4.0" />
+    <property name="jbrowse2.sha256" value="efbc103f50070e9a2e033b848cbf602d1eb5224391adbe8fe20671e41b68cecc" />
 
     <property name="jbrowse2.downloadDir" value="${projectsDir}/ApiCommonWebsite/target/jbrowse2" />
     <property name="jbrowse2.tarball" value="${jbrowse2.downloadDir}/jbrowse5-${jbrowse2.version}.tar.gz" />
