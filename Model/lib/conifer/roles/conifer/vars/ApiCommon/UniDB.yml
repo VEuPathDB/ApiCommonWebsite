@@ -8,10 +8,11 @@
 projectsxml:
   AmoebaDB: "https://{{ hostname|swap_sld('amoebadb.org')|swap_hostname(_host_frontends) }}/amoeba/"
   CryptoDB: "https://{{ hostname|swap_sld('cryptodb.org')|swap_hostname(_host_frontends) }}/cryptodb/"
-  UniDB: null
+  UniDB: "https://{{ hostname|swap_sld('veupathdb.org')|swap_hostname(_host_frontends) }}/veupathdb/"
   FungiDB: "https://{{ hostname|swap_sld('fungidb.org')|swap_hostname(_host_frontends) }}/fungidb/"
   GiardiaDB: "https://{{ hostname|swap_sld('giardiadb.org')|swap_hostname(_host_frontends) }}/giardiadb/"
   HostDB: "https://{{ hostname|swap_sld('hostdb.org')|swap_hostname(_host_frontends) }}/hostdb/"
+  HelminthDB: "https://{{ hostname|swap_sld('helminthdb.org')|swap_hostname(_host_frontends) }}/helminthdb/"
   MicrosporidiaDB: "https://{{ hostname|swap_sld('microsporidiadb.org')|swap_hostname(_host_frontends) }}/micro/"
   PiroplasmaDB: "https://{{ hostname|swap_sld('piroplasmadb.org')|swap_hostname(_host_frontends) }}/piro/"
   PlasmoDB: "https://{{ hostname|swap_sld('plasmodb.org')|swap_hostname(_host_frontends) }}/plasmo/"
